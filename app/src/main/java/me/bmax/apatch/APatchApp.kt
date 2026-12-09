@@ -77,7 +77,7 @@ class APApplication : Application(), Thread.UncaughtExceptionHandler {
         const val MAGISK_SCONTEXT = "u:r:magisk:s0"
 
         private const val DEFAULT_SU_PATH = "/system/bin/kp"
-        private const val LEGACY_SU_PATH = "/system/bin/su"
+        private const val LEGACY_SU_PATH = "/system/bin/suu"
 
         const val SP_NAME = "config"
         private const val SHOW_BACKUP_WARN = "show_backup_warning"
