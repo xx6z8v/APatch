@@ -118,6 +118,15 @@ jobs:
           echo "signedReleaseFiles=$SIGNED" >> "$GITHUB_OUTPUT"
           echo "nofSignedReleaseFiles=1" >> "$GITHUB_OUTPUT"
 
+      - name: Upload unsigned APKs (validation build)
+        uses: actions/upload-artifact@v7
+        with:
+          name: APatch-unsigned-KP014
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
+
       - name: Upload mappings
         uses: actions/upload-artifact@v7
         with:
