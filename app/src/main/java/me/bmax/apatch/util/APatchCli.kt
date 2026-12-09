@@ -85,9 +85,9 @@ fun createRootShell(globalMnt: Boolean = false, requireRoot: Boolean = false): S
             return try {
                 Log.e(TAG, "retry su: ", e)
                 if (globalMnt) {
-                    buildShell("su","-mm")
+                    buildShell("suu","-mm")
                 }else{
-                    buildShell("su")
+                    buildShell("suu")
                 }
             } catch (e: Throwable) {
                 Log.e(TAG, "retry su failed: ", e)
@@ -110,7 +110,7 @@ private fun createMainRootShell() : Shell {
             builder.build()
         } catch (e: Throwable) {
             Log.e(TAG, "retry kpatch su failed: ", e)
-            builder.setCommands("su")
+            builder.setCommands("suu")
             try {
                 builder.build()
             } catch (e: Throwable) {
@@ -199,7 +199,7 @@ fun tryGetRootShell(): Shell {
             Log.e(TAG, "retry kpatch su failed: ", e)
             return try {
                 Log.e(TAG, "retry su: ", e)
-                builder.build("su")
+                builder.build("suu")
             } catch (e: Throwable) {
                 Log.e(TAG, "retry su failed: ", e)
                 builder.build("sh")
